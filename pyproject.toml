@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-posture-audit"
+version = "0.1.0"
+description = "Evidence-based offline review of normalized AWS configuration snapshots"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Muhammad Ibrar"}]
+dependencies = []
+keywords = ["aws", "cloud-security", "configuration-review", "defensive-security"]
+
+[project.urls]
+Repository = "https://github.com/RanaAbrar521/cloud-posture-audit"
+Issues = "https://github.com/RanaAbrar521/cloud-posture-audit/issues"
+
+[project.scripts]
+cloud-posture-audit = "cloud_posture_audit.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["cloud_posture_audit*"]

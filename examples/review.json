@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "captured_at": "2026-12-29T12:00:00Z",
+  "account_id": "111122223333",
+  "coverage": {
+    "s3_buckets": "complete",
+    "security_groups": "complete",
+    "cloudtrails": "complete",
+    "iam_users": "complete"
+  },
+  "account_public_access_block": {
+    "block_public_acls": false,
+    "ignore_public_acls": false,
+    "block_public_policy": false,
+    "restrict_public_buckets": false
+  },
+  "s3_buckets": [
+    {
+      "name": "example-review-bucket",
+      "public_access_block": {
+        "block_public_acls": false,
+        "ignore_public_acls": false,
+        "block_public_policy": false,
+        "restrict_public_buckets": false
+      },
+      "versioning": "Suspended"
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "sg-example-review",
+      "ingress": [
+        {
+          "protocol": "tcp",
+          "from_port": 0,
+          "to_port": 1024,
+          "cidr": "0.0.0.0/0"
+        },
+        {
+          "protocol": "-1",
+          "cidr": "::/0"
+        }
+      ]
+    }
+  ],
+  "cloudtrails": [
+    {
+      "name": "example-paused-trail",
+      "is_logging": false
+    }
+  ],
+  "iam_users": [
+    {
+      "name": "root",
+      "type": "root",
+      "console_enabled": true,
+      "mfa_enabled": false,
+      "access_keys": [
+        {
+          "id": "example-root-key",
+          "status": "Active",
+          "created_at": "2025-01-01T12:00:00Z",
+          "last_used_at": null
+        }
+      ]
+    },
+    {
+      "name": "example-console-user",
+      "type": "user",
+      "console_enabled": true,
+      "mfa_enabled": false,
+      "access_keys": []
+    }
+  ]
+}

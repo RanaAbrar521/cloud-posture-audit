@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "captured_at": "2026-12-29T12:00:00Z",
+  "account_id": "111122223333",
+  "coverage": {
+    "s3_buckets": "complete",
+    "security_groups": "complete",
+    "cloudtrails": "complete",
+    "iam_users": "complete"
+  },
+  "account_public_access_block": {
+    "block_public_acls": true,
+    "ignore_public_acls": true,
+    "block_public_policy": true,
+    "restrict_public_buckets": true
+  },
+  "s3_buckets": [
+    {
+      "name": "example-private-records",
+      "public_access_block": {
+        "block_public_acls": false,
+        "ignore_public_acls": false,
+        "block_public_policy": false,
+        "restrict_public_buckets": false
+      },
+      "versioning": "Enabled"
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "sg-example-private-admin",
+      "ingress": [
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "cidr": "10.20.0.0/24"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    }
+  ],
+  "cloudtrails": [
+    {
+      "name": "example-audit-trail",
+      "is_logging": true
+    }
+  ],
+  "iam_users": [
+    {
+      "name": "root",
+      "type": "root",
+      "console_enabled": true,
+      "mfa_enabled": true,
+      "access_keys": []
+    },
+    {
+      "name": "example-deployment-user",
+      "type": "user",
+      "console_enabled": false,
+      "access_keys": [
+        {
+          "id": "example-key-current",
+          "status": "Active",
+          "created_at": "2026-12-01T12:00:00Z",
+          "last_used_at": "2026-12-28T12:00:00Z"
+        }
+      ]
+    }
+  ]
+}
