@@ -46,6 +46,19 @@ Save a JSON report:
 python -m cloud_posture_audit examples/review.json --format json --output review.json
 ```
 
+For spreadsheet triage, export one row per evaluated check:
+
+```bash
+python -m cloud_posture_audit examples/review.json --format csv --output review.csv
+```
+
+The CSV includes every status, severity, rule, resource, title, JSON-encoded
+evidence, remediation and reference. It preserves finding and incomplete-evidence
+exit codes. Formula-like cell text is prefixed with an apostrophe and fields
+are quoted to reduce spreadsheet formula injection risk. See
+[CSV review and safe import](docs/csv-review.md). Keep JSON as the complete
+evidence record, including policy, account, capture time and summary.
+
 `--output` requires a new path and refuses to overwrite an existing file, including
 the input snapshot. If it is omitted, the report is written to standard output.
 

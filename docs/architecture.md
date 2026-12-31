@@ -10,7 +10,7 @@ flowchart TD
     E[Local review policy] --> C
     C --> F[Structured report]
     D --> F
-    F --> G[JSON or Markdown]
+    F --> G[JSON, Markdown or CSV]
     F --> H[Exit decision]
 ```
 
@@ -52,6 +52,14 @@ not promised.
 The CLI evaluates severity only after generating all check results. Code `1` takes
 priority over code `3`, but unknown evidence remains visible. Code `2` represents
 parsing, policy or output errors and does not create a misleading successful report.
+
+## Spreadsheet review
+
+CSV flattens all checks into a fixed-column table. It does not replace the
+complete JSON report. Evidence objects are encoded as JSON within one field;
+all fields are quoted and potentially formula-like text receives a leading
+apostrophe. The renderer does not change the report or exit decision.
+See [CSV review and safe import](csv-review.md).
 
 ## Small dependency surface
 

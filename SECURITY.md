@@ -15,6 +15,11 @@ hostile-input sandbox. Run untrusted files in a separate low-privilege environme
 
 Reports display snapshot-derived evidence, so treat exported JSON as untrusted
 data in any downstream viewer. Markdown output escapes markup from the input.
+CSV output quotes fields and prefixes potentially formula-like text with an
+apostrophe. Spreadsheet applications differ, and saving/reopening a CSV can
+remove protective formatting. Import untrusted exports explicitly as text,
+disable automatic formula evaluation where available, and retain JSON as the
+canonical report. See [CSV review](docs/csv-review.md).
 The CLI refuses to overwrite existing report files.
 
 For a vulnerability, contact the maintainer through the contact options on
