@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 from datetime import timedelta
 import ipaddress
 
+from . import __version__
 from .schema import BLOCK_FLAGS, COLLECTIONS, timestamp, validate_snapshot
 
 
@@ -195,7 +196,7 @@ def audit_snapshot(snapshot: dict, policy: Policy | None = None) -> dict:
     counts = {state: sum(check["status"] == state for check in checks)
               for state in ("pass", "fail", "unknown", "not_applicable")}
     return {
-        "report_version": "1.0", "tool": "cloud-posture-audit", "tool_version": "0.1.0",
+        "report_version": "1.0", "tool": "cloud-posture-audit", "tool_version": __version__,
         "snapshot_captured_at": snapshot["captured_at"], "account_id": snapshot.get("account_id"),
         "policy": asdict(policy), "summary": {"checks": len(checks), **counts}, "checks": checks,
         "scope": "Offline review of supplied normalized evidence. No live AWS connection, reachability test, remediation or compliance attestation.",

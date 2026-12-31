@@ -1,6 +1,6 @@
 """Offline, evidence-based review of normalized AWS configuration snapshots."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .audit import Policy, audit_snapshot
 from .schema import SnapshotError, load_snapshot, validate_snapshot
